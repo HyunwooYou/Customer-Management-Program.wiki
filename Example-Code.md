@@ -2,7 +2,7 @@
 
 ### 1. Model Code  
 
-- jj
+jijo
         
 	@Data
         public class SearchNameForm {
