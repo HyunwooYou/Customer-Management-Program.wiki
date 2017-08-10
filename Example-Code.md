@@ -1,16 +1,17 @@
-## Methods involved in elevator movement
+## Implement Search Function
 
-### 1. Null
+### 1. Model Code  
         
-	/**
-	 * Null
-	 */
-	public void Null() {  
+	@Data
+        public class SearchNameForm {
 
-  	}
+        	@NotNull
+        	@Size(min = 1, max = 30)
+        	private String search;
+        }
 
 ***
-### 2. Null
+### 2. Controler Code  
 
         @Controller
         @RequestMapping("customers")
