@@ -1,8 +1,8 @@
 ## Implement Search Function
 
-### 1. Model Code  
+### 1. Model Class   
 
-jijo
+lombok을 사용한 코드 간결화 
         
 	@Data
         public class SearchNameForm {
@@ -13,7 +13,9 @@ jijo
         }
 
 ***
-### 2. Controler Code  
+### 2. Controller Class  
+
+SearchNameForm을 통한 사용자 이름 전달 
 
         @Controller
         @RequestMapping("customers")
@@ -33,3 +35,16 @@ jijo
                       return "customers/list";
               }
         }
+
+### 3. Repository Class  
+
+Query 수행 부분 
+
+        public interface CustomerRepository extends JpaRepository<Customer, Integer>{
+	        @Query("SELECT x FROM Customer x ORDER BY x.id desc")
+        	List<Customer> findAllOrderId();	
+	
+	        @Query("SELECT x FROM Customer x WHERE x.name = :name ORDER BY x.id desc")
+        	List<Customer> findUser(@Param("name") String name);
+		
+        } 
